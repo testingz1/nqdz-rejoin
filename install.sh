@@ -20,8 +20,8 @@ mkdir -p "$RJ_DIR"
 if [ -f "$HOME/vichop-rejoin/config.json" ] && [ ! -f "$RJ_DIR/config.json" ]; then
   cp "$HOME/vichop-rejoin/config.json" "$RJ_DIR/config.json"
 fi
-for f in rejoin.py HUONG-DAN.md; do
-  echo -e "\033[1;36m[Nqdz Rejoin] Tải $f\033[0m"
+for f in rejoin.py; do
+  echo -e "\033[1;36m[Nqdz Rejoin] Tải tool\033[0m"
   if ! curl -fsSL "$RJ_BASE/$f?t=$(date +%s)" -o "$RJ_DIR/$f.new"; then
     echo -e "\033[1;31mKhông tải được $f từ $RJ_BASE\033[0m"
     rm -f "$RJ_DIR/$f.new"
